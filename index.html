@@ -406,6 +406,14 @@ body.has-tray .wrap{padding-bottom:90px}
 
 @media(max-width:600px){.view.vinline{width:100%}.view.vinline .seg{flex:1}.view.vinline .seg button{flex:1;justify-content:center;height:44px;font-size:14px}}
 
+.totop{position:fixed;right:18px;bottom:18px;z-index:60;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--orange);color:#fff;font-size:22px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,bottom .2s}
+
+.totop.show{opacity:1;visibility:visible;transform:none}
+
+.totop:hover{background:#1A1A1A}
+
+.totop:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
 .empty{text-align:center;padding:40px 10px;color:var(--muted);font-weight:700}
 
 @media(max-width:600px){header{padding:18px 18px 14px}header img{height:40px}main{padding:14px 18px 0}.grid{grid-template-columns:1fr}.controls{position:static}}
@@ -783,6 +791,24 @@ $("ptx").onclick=()=>setTip(false);$("ptshow").onclick=()=>setTip(true);
 (()=>{let v=null;try{v=localStorage.getItem("dpg_pintip")}catch(e){}setTip(v!=="0")})();
 
 render();renderTray();
+
+</script>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+
+<script>
+
+(function(){var b=document.getElementById("totop"),t=document.getElementById("tray");
+
+function u(){b.classList.toggle("show",window.scrollY>500);
+
+b.style.bottom=(t&&!t.hidden?(t.offsetHeight+14):18)+"px";}
+
+window.addEventListener("scroll",u,{passive:true});window.addEventListener("resize",u);
+
+if(t&&window.MutationObserver)new MutationObserver(u).observe(t,{attributes:true,childList:true,subtree:true});
+
+b.addEventListener("click",function(){var r=window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"});});u();})();
 
 </script>
 
